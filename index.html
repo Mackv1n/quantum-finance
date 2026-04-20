@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Finance | Трекер</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Бок_панель -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span class="logo-text">Quantum Finance</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class='bx bx-pie-chart-alt-2'></i>
+                    <span>Дашборд</span>
+                </a>
+                <a href="#" class="nav-item" data-section="transactions">
+                    <i class='bx bx-transfer-alt'></i>
+                    <span>Операции</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class='bx bx-trending-up'></i>
+                    <span>Аналитика</span>
+                </a>
+                <a href="#" class="nav-item" data-section="categories">
+                    <i class='bx bx-category'></i>
+                    <span>Категории</span>
+                </a>
+            </nav>
+
+            <div class="user-card">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <span class="user-name">Пользователь</span>
+                    <span class="user-status">Активный</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основной_контент -->
+        <main class="main-content">
+            <!-- Заголовок_и_быстрая_статистика -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Финансовый дашборд</h1>
+                    <p>Обзор ваших финансов</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <i class='bx bx-export'></i> Экспорт
+                    </button>
+                    <button class="btn btn-primary" id="addTransactionBtn">
+                        <i class='bx bx-plus'></i> Новая операция
+                    </button>
+                </div>
+            </header>
+
+            <!-- Карточки_статистики -->
+            <section class="stats-grid" id="dashboard">
+                <div class="stat-card balance">
+                    <div class="stat-icon">
+                        <i class='bx bx-wallet'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Общий баланс</span>
+                        <span class="stat-value" id="totalBalance">0 ₽</span>
+                    </div>
+                    <div class="stat-trend positive">
+                        <i class='bx bx-up-arrow-alt'></i>
+                    </div>
+                </div>
+
+                <div class="stat-card income">
+                    <div class="stat-icon">
+                        <i class='bx bx-trending-up'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Доходы</span>
+                        <span class="stat-value" id="totalIncome">0 ₽</span>
+                    </div>
+                </div>
+
+                <div class="stat-card expense">
+                    <div class="stat-icon">
+                        <i class='bx bx-trending-down'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Расходы</span>
+                        <span class="stat-value" id="totalExpense">0 ₽</span>
+                    </div>
+                </div>
+
+                <div class="stat-card transactions">
+                    <div class="stat-icon">
+                        <i class='bx bx-list-ul'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Операций</span>
+                        <span class="stat-value" id="totalTransactions">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Модальное_окно_добавления_операции -->
+            <div class="modal" id="transactionModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Новая операция</h3>
+                        <button class="close-btn" id="closeModal">&times;</button>
+                    </div>
+                    <form id="transactionForm" class="modal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="description">Описание</label>
+                                <input type="text" id="description" placeholder="Введите описание..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="amount">Сумма (₽)</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="type">Тип операции</label>
+                                <div class="type-selector">
+                                    <button type="button" class="type-btn income active" data-type="income">
+                                        <i class='bx bx-up-arrow-alt'></i> Доход
+                                    </button>
+                                    <button type="button" class="type-btn expense" data-type="expense">
+                                        <i class='bx bx-down-arrow-alt'></i> Расход
+                                    </button>
+                                </div>
+                                <input type="hidden" id="type" value="income" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Категория</label>
+                                <select id="category" required>
+                                    <option value="salary">Зарплата</option>
+                                    <option value="freelance">Фриланс</option>
+                                    <option value="investment">Инвестиции</option>
+                                    <option value="other_income">Другой доход</option>
+                                    <option value="food">Еда</option>
+                                    <option value="transport">Транспорт</option>
+                                    <option value="entertainment">Развлечения</option>
+                                    <option value="utilities">Коммунальные</option>
+                                    <option value="health">Здоровье</option>
+                                    <option value="other_expense">Другие расходы</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Дата</label>
+                            <input type="datetime-local" id="date" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="cancelBtn">Отмена</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class='bx bx-check'></i> Добавить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Секция_операций -->
+            <section class="content-section" id="transactions" style="display: none;">
+                <div class="section-header">
+                    <h2>История операций</h2>
+                    <div class="section-filters">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">Все</button>
+                            <button class="filter-btn" data-filter="income">Доходы</button>
+                            <button class="filter-btn" data-filter="expense">Расходы</button>
+                        </div>
+                        <div class="search-box">
+                            <i class='bx bx-search'></i>
+                            <input type="text" id="searchInput" placeholder="Поиск операций...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transactions-table">
+                    <div class="table-header">
+                        <div class="col-desc">Описание</div>
+                        <div class="col-category">Категория</div>
+                        <div class="col-date">Дата</div>
+                        <div class="col-amount">Сумма</div>
+                        <div class="col-actions">Действия</div>
+                    </div>
+                    <div id="transactionsList" class="table-body">
+                        <!-- Транзакции_будут_здесь -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция_аналитики -->
+            <section class="content-section" id="analytics" style="display: none;">
+                <div class="section-header">
+                    <h2>Финансовая аналитика</h2>
+                </div>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Распределение по категориям</h4>
+                        <div id="categoryChart" class="chart-placeholder">
+                            <!-- Здесь_будет_круговая_диаграмма -->
+                            <p>График появится после добавления данных</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Динамика за месяц</h4>
+                        <div id="monthlyChart" class="chart-placeholder">
+                            <!-- Здесь_будет_линейны_йграфик -->
+                            <p>График появится после добавления данных</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
